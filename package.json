@@ -1,0 +1,22 @@
+{
+  "name": "ci-radar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "E-Commerce Competitive Intelligence Radar — blends reviews, video transcripts, and pricing data with a GitHub Models powered Q&A assistant.",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "dev": "concurrently -k -n backend,frontend -c blue,magenta \"npm:dev --workspace backend\" \"npm:dev --workspace frontend\"",
+    "build": "npm run build --workspace frontend",
+    "start": "concurrently -k -n backend,frontend -c blue,magenta \"npm:start --workspace backend\" \"npm:preview --workspace frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}

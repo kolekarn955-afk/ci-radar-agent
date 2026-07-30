@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply text-bark-800 font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-sky-200 text-bark-900;
+  }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-thumb { @apply bg-sky-200 rounded-full; }
+  *::-webkit-scrollbar-thumb:hover { @apply bg-sky-300; }
+  *::-webkit-scrollbar-track { @apply bg-transparent; }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-sky-100 shadow-soft-lg rounded-2xl;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+  .chip-sky  { @apply chip bg-sky-100 text-sky-800; }
+  .chip-bark { @apply chip bg-bark-100 text-bark-800; }
+  .chip-warn { @apply chip bg-amber-100 text-amber-800; }
+  .chip-good { @apply chip bg-emerald-100 text-emerald-800; }
+  .chip-bad  { @apply chip bg-rose-100 text-rose-800; }
+
+  .btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold
+           transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-sky-600 text-white shadow-soft-lg hover:bg-sky-700;
+  }
+  .btn-ghost {
+    @apply btn bg-white/70 text-bark-800 border border-sky-100 hover:bg-white;
+  }
+  .btn-bark {
+    @apply btn bg-bark-700 text-white hover:bg-bark-800;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium
+           text-bark-700 hover:text-sky-700 hover:bg-sky-50 transition;
+  }
+  .nav-link.active {
+    @apply bg-gradient-to-r from-sky-100 to-white text-sky-800 shadow-inset-hairline;
+  }
+
+  .stat-tile {
+    @apply glass-card p-5 relative overflow-hidden;
+  }
+  .stat-tile::after {
+    content: '';
+    @apply absolute -right-10 -top-10 h-32 w-32 rounded-full bg-sky-100/60 blur-2xl;
+  }
+
+  .section-title {
+    @apply font-display text-2xl font-bold text-bark-900;
+  }
+  .section-sub {
+    @apply text-sm text-bark-600;
+  }
+
+  /* tiny radar decorator */
+  .radar {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, rgba(14,165,233,0.20) 0 1px, transparent 1px 6px) center/12px 12px,
+      conic-gradient(from 0deg, rgba(14,165,233,0.0), rgba(14,165,233,0.55), rgba(14,165,233,0.0));
+    mask: radial-gradient(circle, transparent 0 30%, #000 31% 100%);
+    -webkit-mask: radial-gradient(circle, transparent 0 30%, #000 31% 100%);
+    animation: sweep 6s linear infinite;
+    border: 1px solid rgba(14,165,233,0.3);
+  }
+}
